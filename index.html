@@ -42,15 +42,6 @@
       overflow-x: hidden;
     }
 
-    /* Logotipo retro/chic estilo kairo */
-    .kairo-logo {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 800;
-      letter-spacing: -0.055em;
-      line-height: 0.9;
-      text-transform: lowercase;
-    }
-
     /* Ocultar scrollbar en la barra horizontal de categorías */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -85,9 +76,13 @@
   <!-- HEADER MINIMALISTA -->
   <header class="sticky top-0 z-40 bg-warm-bg/90 backdrop-blur-md border-b border-pink-sand/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Logo kairo -->
-      <a href="#inicio" class="kairo-logo text-4xl sm:text-[2.6rem] text-coconut hover:opacity-85 transition shrink-0" aria-label="kairo inicio">
-        kairo
+      <!-- Logo kairo (imagen exacta) -->
+      <a href="#inicio" class="inline-flex items-center hover:opacity-85 transition shrink-0" aria-label="kairo inicio">
+        <img
+          src="marronn-Photoroom.png"
+          alt="kairo"
+          class="h-10 sm:h-12 w-auto object-contain"
+        />
       </a>
 
       <!-- Navegación rápida (escritorio) -->
@@ -95,7 +90,7 @@
         <a href="#favoritos" class="hover:text-coconut relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-dusty-coral">Favoritos</a>
         <a href="#cat-zarcillos" class="hover:text-dusty-coral transition">Zarcillos</a>
         <a href="#cat-pulseras" class="hover:text-dusty-coral transition">Pulseras</a>
-        <a href="#cat-collares" class="hover:text-dusty-coral transition">Collares</a>
+        <a href="#cat-monederos" class="hover:text-dusty-coral transition">Monederos</a>
         <a href="#cat-carteras" class="hover:text-dusty-coral transition">Carteras</a>
         <a href="#catalogo" class="hover:text-dusty-coral transition">Catálogo</a>
         <a href="#contactanos" class="hover:text-dusty-coral transition">Contáctanos</a>
@@ -139,7 +134,7 @@
         <input
           id="searchInputMobile"
           type="search"
-          placeholder="Buscar zarcillos, pulseras, carteras..."
+          placeholder="Buscar zarcillos, pulseras, monederos..."
           class="w-full pl-9 pr-4 py-2 rounded-full bg-pink-sand/40 border border-pink-sand text-sm text-coconut placeholder:text-coconut/50 focus:outline-none focus:ring-2 focus:ring-dusty-coral focus:bg-white transition"
         />
         <svg class="w-4 h-4 text-coconut/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -204,7 +199,7 @@
         <div class="grid grid-cols-2 gap-4 items-center my-auto">
           <div class="bg-white rounded-3xl p-4 shadow-sm aspect-square flex items-center justify-center overflow-hidden">
             <img
-              src="earcuff 1 sf 8.jpg"
+              src="earcuff 1 sf 8_2.jpg"
               onerror="this.src='https://placehold.co/400x400/FCF9F7/3B2414?text=Earcuff+Dorado'"
               alt="Earcuff Dorado Acanalado KaiRo"
               class="w-full h-full object-contain hover:scale-105 transition duration-500"
@@ -406,7 +401,12 @@
   <footer class="bg-coconut text-pink-sand mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
       <div class="space-y-3">
-        <div class="kairo-logo text-5xl text-pink-sand">kairo</div>
+        <!-- Logo exacto invertido a tono claro para contraste sobre fondo marrón -->
+        <img
+          src="marronn-Photoroom.png"
+          alt="kairo"
+          class="h-12 w-auto object-contain brightness-0 invert opacity-90"
+        />
         <p class="font-serif italic text-base text-soft-daisy">
           Donde encontrarás tu detalle deseado
         </p>
@@ -505,43 +505,64 @@
     const WHATSAPP_NUMBER = '584227555570';
 
     // =========================================================================
-    // 1. DATOS DE LOS 5 EARCUFFS ($3.00 c/u - Carrusel en una sola tarjeta)
+    // 1. DATOS DE LOS 8 EARCUFFS ($3.00 c/u - Carrusel en una sola tarjeta)
     // =========================================================================
     const EARCUFF_VARIANTS = [
       {
-        id: 'earcuff-plateado-acanalado',
+        id: 'earcuff-plateado-acanalado-2',
         name: 'Earcuff Plateado Acanalado',
         price: 3.00,
-        image: '11.jpg',
+        image: '11_2.jpg',
         finish: 'Plata brillante'
       },
       {
-        id: 'earcuff-plateado-texturizado',
+        id: 'earcuff-plateado-texturizado-2',
         name: 'Earcuff Plateado Texturizado',
         price: 3.00,
-        image: "1'.jpg",
+        image: "1'_2.jpg",
         finish: 'Efecto martillado'
       },
       {
-        id: 'earcuff-dorado-acanalado',
+        id: 'earcuff-dorado-acanalado-2',
         name: 'Earcuff Dorado Acanalado',
         price: 3.00,
-        image: 'earcuff 1 sf 8.jpg',
+        image: 'earcuff 1 sf 8_2.jpg',
         finish: 'Baño dorado'
       },
       {
-        id: 'earcuff-plateado-esferas',
-        name: 'Earcuff Plateado Esferas',
-        price: 3.00,
-        image: 'earcuff 1 sf 7.jpg',
-        finish: 'Diseño burbuja'
-      },
-      {
-        id: 'earcuff-plateado-liso',
+        id: 'earcuff-plateado-liso-2',
         name: 'Earcuff Plateado Liso',
         price: 3.00,
-        image: 'earcuff 1 sf 6 (1).jpg',
+        image: 'earcuff 1 sf 6.jpg',
         finish: 'Minimalista pulido'
+      },
+      {
+        id: 'earcuff-plateado-trenzado',
+        name: 'Earcuff Plateado Trenzado',
+        price: 3.00,
+        image: 'earcuff 1 5.jpg',
+        finish: 'Diseño torsal'
+      },
+      {
+        id: 'earcuff-dorado-liso',
+        name: 'Earcuff Dorado Liso',
+        price: 3.00,
+        image: 'earcuff 1 sf 3.jpg',
+        finish: 'Dorado espejo'
+      },
+      {
+        id: 'earcuff-plateado-puntillado',
+        name: 'Earcuff Plateado Puntillado',
+        price: 3.00,
+        image: 'earcuff 1 sf 2.jpg',
+        finish: 'Textura micro-relieve'
+      },
+      {
+        id: 'earcuff-dorado-puntillado',
+        name: 'Earcuff Dorado Puntillado',
+        price: 3.00,
+        image: 'earcuff 1 sf.jpg',
+        finish: 'Dorado micro-relieve'
       }
     ];
 
@@ -629,22 +650,40 @@
         price: 8.00,
         image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Cadena+Serpiente'
       },
-      // MONEDEROS
+      // MONEDEROS (4 modelos exactos)
       {
-        id: 'monedero-mini-coral',
+        id: 'monedero-marron-pompon',
         category: 'monederos',
-        name: 'Monedero Mini Dusty Coral',
-        description: 'Espacio para tarjetas y efectivo',
-        price: 8.50,
-        image: 'https://placehold.co/480x480/DAA095/3B2414?text=Monedero+Mini'
+        name: 'Monedero Marrón con Pompón',
+        description: 'Estampado de lunares blancos y pompón rosa',
+        price: 12.00,
+        image: 'menedero 1.jpg',
+        badge: 'Nuevo'
       },
       {
-        id: 'monedero-acolchado-sand',
+        id: 'monedero-blanco-lunares-sobre',
         category: 'monederos',
-        name: 'Monedero Acolchado Sand',
-        description: 'Cierre suave en tono dorado',
-        price: 9.00,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Monedero+Sand'
+        name: 'Monedero Blanco Lunares (Sin Tira)',
+        description: 'Diseño tipo sobre con broche y acabado brillante',
+        price: 12.00,
+        image: 'monedero 2.jpg',
+        badge: 'Nuevo'
+      },
+      {
+        id: 'monedero-negro-lunares',
+        category: 'monederos',
+        name: 'Monedero Negro Lunares',
+        description: 'Tarjetero con cierre y correa de muñeca',
+        price: 10.00,
+        image: 'monedero 3.jpg'
+      },
+      {
+        id: 'monedero-blanco-lunares-tira',
+        category: 'monederos',
+        name: 'Monedero Blanco Lunares (Con Tira)',
+        description: 'Tarjetero con cierre y correa de muñeca',
+        price: 10.00,
+        image: 'monedero 4.jpg'
       },
       // PINZAS
       {
@@ -710,7 +749,7 @@
           <!-- Carrusel de imagen -->
           <div class="relative bg-white rounded-3xl aspect-[4/3] overflow-hidden flex items-center justify-center p-6 group">
             <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-soft-daisy text-coconut text-xs font-bold z-10">
-              5 modelos • $3.00 c/u
+              ${EARCUFF_VARIANTS.length} modelos • $3.00 c/u
             </span>
             <span class="earcuff-counter absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-coconut/80 text-warm-bg text-[11px] font-semibold z-10">
               ${currentEarcuffIndex + 1} / ${EARCUFF_VARIANTS.length}
@@ -876,7 +915,7 @@
                   <p class="text-sm text-coconut/70 mt-0.5">${cat.subtitle}</p>
                 </div>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-soft-daisy text-coconut w-fit">
-                  1 post interactivo • 5 modelos
+                  1 post interactivo • ${EARCUFF_VARIANTS.length} modelos
                 </span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
@@ -1040,7 +1079,7 @@
         itemsEl.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12 text-coconut/65 space-y-3">
             <p class="font-serif italic text-xl text-coconut">Tu carrito está vacío</p>
-            <p class="text-xs max-w-xs">Explora nuestros Earcuffs de $3.00 y el Set de Brazaletes de Resina.</p>
+            <p class="text-xs max-w-xs">Explora nuestros Earcuffs de $3.00, Monederos y el Set de Brazaletes de Resina.</p>
           </div>
         `;
         return;
