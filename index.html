@@ -6,7 +6,7 @@
   <title>kairo — Donde encontrarás tu detalle deseado (@kairo_vall)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display (editorial chic), Fraunces (logo retro), Syne (estilo moderno) & Plus Jakarta Sans (UI limpia) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
@@ -34,7 +34,6 @@
   </script>
 
   <style>
-    /* Estilos base y suavizado tipográfico */
     body {
       background-color: #FCF9F7;
       color: #3B2414;
@@ -42,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* Ocultar scrollbar en la barra horizontal de categorías */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -51,12 +49,24 @@
       scrollbar-width: none;
     }
 
-    /* Transición suave para el carrusel de earcuffs */
-    .slide-fade {
-      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Pista deslizante uno por uno para earcuffs */
+    .earcuff-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    /* Sombra editorial sutil */
+    .earcuff-slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
     .editorial-shadow {
       box-shadow: 0 10px 30px -12px rgba(59, 36, 20, 0.10);
     }
@@ -76,16 +86,10 @@
   <!-- HEADER MINIMALISTA -->
   <header class="sticky top-0 z-40 bg-warm-bg/90 backdrop-blur-md border-b border-pink-sand/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Logo kairo (imagen exacta) -->
       <a href="#inicio" class="inline-flex items-center hover:opacity-85 transition shrink-0" aria-label="kairo inicio">
-        <img
-          src="marronn-Photoroom.png"
-          alt="kairo"
-          class="h-10 sm:h-12 w-auto object-contain"
-        />
+        <img src="marronn-Photoroom.png" alt="kairo" class="h-10 sm:h-12 w-auto object-contain" />
       </a>
 
-      <!-- Navegación rápida (escritorio) -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-coconut/85 font-accent">
         <a href="#favoritos" class="hover:text-coconut relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:bg-dusty-coral">Favoritos</a>
         <a href="#cat-zarcillos" class="hover:text-dusty-coral transition">Zarcillos</a>
@@ -96,9 +100,7 @@
         <a href="#contactanos" class="hover:text-dusty-coral transition">Contáctanos</a>
       </nav>
 
-      <!-- Acciones: buscador + carrito -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Buscador desplegable -->
         <div class="relative hidden sm:block">
           <input
             id="searchInput"
@@ -112,7 +114,6 @@
           </svg>
         </div>
 
-        <!-- Botón de Carrito -->
         <button
           id="openCartBtn"
           type="button"
@@ -128,13 +129,12 @@
       </div>
     </div>
 
-    <!-- Buscador móvil -->
     <div class="sm:hidden px-4 pb-3">
       <div class="relative">
         <input
           id="searchInputMobile"
           type="search"
-          placeholder="Buscar zarcillos, pulseras, monederos..."
+          placeholder="Buscar zarcillos, carteras, monederos..."
           class="w-full pl-9 pr-4 py-2 rounded-full bg-pink-sand/40 border border-pink-sand text-sm text-coconut placeholder:text-coconut/50 focus:outline-none focus:ring-2 focus:ring-dusty-coral focus:bg-white transition"
         />
         <svg class="w-4 h-4 text-coconut/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -147,9 +147,8 @@
 
   <main id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-16">
 
-    <!-- HERO EDITORIAL DIVIDIDO EN DOS TARJETAS REDONDEADAS -->
+    <!-- HERO EDITORIAL -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      <!-- Tarjeta Izquierda: Pink Sand -->
       <div class="lg:col-span-6 bg-pink-sand rounded-[2rem] p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden editorial-shadow">
         <div class="space-y-5 max-w-md pt-4">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-soft-daisy text-coconut text-xs font-semibold tracking-wider uppercase font-accent">
@@ -174,7 +173,6 @@
             </a>
           </div>
 
-          <!-- Cuadrícula decorativa de puntos -->
           <div class="grid grid-cols-3 gap-2 opacity-60" aria-hidden="true">
             <span class="w-1.5 h-1.5 rounded-full bg-coconut"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-coconut"></span>
@@ -189,7 +187,6 @@
         </div>
       </div>
 
-      <!-- Tarjeta Derecha: Composición estética de accesorios -->
       <div class="lg:col-span-6 bg-soft-daisy/55 rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border border-soft-daisy editorial-shadow">
         <div class="flex items-center justify-between mb-4">
           <span class="text-xs font-semibold uppercase tracking-widest text-coconut/70 font-accent">Destacados KaiRo</span>
@@ -199,7 +196,7 @@
         <div class="grid grid-cols-2 gap-4 items-center my-auto">
           <div class="bg-white rounded-3xl p-4 shadow-sm aspect-square flex items-center justify-center overflow-hidden">
             <img
-              src="earcuff 1 sf 8_2.jpg"
+              src="earcuff 1 sf 8_3.jpg"
               onerror="this.src='https://placehold.co/400x400/FCF9F7/3B2414?text=Earcuff+Dorado'"
               alt="Earcuff Dorado Acanalado KaiRo"
               class="w-full h-full object-contain hover:scale-105 transition duration-500"
@@ -225,9 +222,7 @@
     <!-- FILTROS / NAVEGACIÓN DE LAS 8 CATEGORÍAS -->
     <section aria-label="Categorías" class="sticky top-20 z-30 bg-warm-bg/95 backdrop-blur-sm py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-pink-sand/50">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPills">
-        <button data-filter="all" class="cat-pill active shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-coconut text-warm-bg transition font-accent">
-          Todas (8)
-        </button>
+        <button data-filter="all" class="cat-pill active shrink-0 px-4 py-2 rounded-full text-sm font-semibold bg-coconut text-warm-bg transition font-accent">Todas (8)</button>
         <button data-filter="zarcillos" class="cat-pill shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-pink-sand/50 text-coconut hover:bg-dusty-coral transition font-accent">Zarcillos</button>
         <button data-filter="llaveros" class="cat-pill shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-pink-sand/50 text-coconut hover:bg-dusty-coral transition font-accent">Llaveros</button>
         <button data-filter="carteras" class="cat-pill shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-pink-sand/50 text-coconut hover:bg-dusty-coral transition font-accent">Carteras</button>
@@ -239,7 +234,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN FAVORITOS (Earcuffs carrusel + Set de Pulseras de Resina) -->
+    <!-- SECCIÓN FAVORITOS -->
     <section id="favoritos" class="space-y-6">
       <div class="flex items-end justify-between gap-4">
         <div>
@@ -250,10 +245,8 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-        <!-- Favorito 1: Tarjeta Única de Earcuffs (Carrusel Interactivo) -->
         <div id="earcuffHeroContainer" class="lg:col-span-6"></div>
 
-        <!-- Favorito 2: Set de Brazaletes de Resina -->
         <article class="lg:col-span-6 bg-pink-sand/45 rounded-[2rem] p-5 sm:p-6 flex flex-col justify-between border border-pink-sand/80 editorial-shadow group">
           <div class="relative bg-white rounded-3xl aspect-[4/3] overflow-hidden flex items-center justify-center p-6">
             <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-soft-daisy text-coconut text-xs font-bold z-10">
@@ -286,7 +279,7 @@
       </div>
     </section>
 
-    <!-- CATÁLOGO COMPLETO POR LAS 8 SECCIONES -->
+    <!-- CATÁLOGO COMPLETO -->
     <section id="catalogo" class="space-y-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-pink-sand pb-4">
         <div>
@@ -295,15 +288,12 @@
         </div>
         <p id="resultsCounter" class="text-sm text-coconut/65">Mostrando las 8 categorías</p>
       </div>
-
-      <!-- Contenedor dinámico renderizado por JavaScript -->
       <div id="catalogSections" class="space-y-14"></div>
     </section>
 
-    <!-- SECCIÓN CONTÁCTANOS CON NÚMERO 04227555570 Y MENSAJE DIRECTO -->
+    <!-- SECCIÓN CONTÁCTANOS -->
     <section id="contactanos" class="scroll-mt-28">
       <div class="bg-pink-sand/55 rounded-[2.25rem] p-8 sm:p-12 border border-pink-sand editorial-shadow grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Info de contacto -->
         <div class="lg:col-span-5 space-y-5">
           <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-coconut/70 font-accent">
             Atención Personalizada
@@ -344,7 +334,6 @@
           </div>
         </div>
 
-        <!-- Formulario de mensaje directo a WhatsApp -->
         <div class="lg:col-span-7 bg-warm-bg rounded-[1.75rem] p-6 sm:p-8 border border-pink-sand/90 shadow-sm">
           <h3 class="font-serif italic text-2xl font-semibold text-coconut mb-1">Envíanos un mensaje directo</h3>
           <p class="text-xs text-coconut/65 mb-5">Pregunta lo que necesites y te abriremos el chat directo en WhatsApp.</p>
@@ -353,40 +342,20 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="dmName" class="block text-xs font-semibold uppercase tracking-wider text-coconut/75 mb-1.5 font-accent">Tu nombre</label>
-                <input
-                  id="dmName"
-                  type="text"
-                  required
-                  placeholder="Ej. María Pérez"
-                  class="w-full px-4 py-3 rounded-2xl bg-white border border-pink-sand text-sm text-coconut placeholder:text-coconut/40 focus:outline-none focus:ring-2 focus:ring-dusty-coral transition"
-                />
+                <input id="dmName" type="text" required placeholder="Ej. María Pérez" class="w-full px-4 py-3 rounded-2xl bg-white border border-pink-sand text-sm text-coconut placeholder:text-coconut/40 focus:outline-none focus:ring-2 focus:ring-dusty-coral transition" />
               </div>
               <div>
                 <label for="dmTopic" class="block text-xs font-semibold uppercase tracking-wider text-coconut/75 mb-1.5 font-accent">Asunto o duda</label>
-                <input
-                  id="dmTopic"
-                  type="text"
-                  placeholder="Disponibilidad, envío, precio..."
-                  class="w-full px-4 py-3 rounded-2xl bg-white border border-pink-sand text-sm text-coconut placeholder:text-coconut/40 focus:outline-none focus:ring-2 focus:ring-dusty-coral transition"
-                />
+                <input id="dmTopic" type="text" placeholder="Disponibilidad, envío, precio..." class="w-full px-4 py-3 rounded-2xl bg-white border border-pink-sand text-sm text-coconut placeholder:text-coconut/40 focus:outline-none focus:ring-2 focus:ring-dusty-coral transition" />
               </div>
             </div>
 
             <div>
               <label for="dmMessage" class="block text-xs font-semibold uppercase tracking-wider text-coconut/75 mb-1.5 font-accent">Tu mensaje</label>
-              <textarea
-                id="dmMessage"
-                rows="4"
-                required
-                placeholder="Hola KaiRo, quisiera preguntar sobre..."
-                class="w-full px-4 py-3 rounded-2xl bg-white border border-pink-sand text-sm text-coconut placeholder:text-coconut/40 focus:outline-none focus:ring-2 focus:ring-dusty-coral transition resize-none"
-              ></textarea>
+              <textarea id="dmMessage" rows="4" required placeholder="Hola KaiRo, quisiera preguntar sobre..." class="w-full px-4 py-3 rounded-2xl bg-white border border-pink-sand text-sm text-coconut placeholder:text-coconut/40 focus:outline-none focus:ring-2 focus:ring-dusty-coral transition resize-none"></textarea>
             </div>
 
-            <button
-              type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-coconut text-warm-bg text-sm font-semibold font-accent hover:bg-dusty-coral hover:text-coconut transition active:scale-[0.98]"
-            >
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-coconut text-warm-bg text-sm font-semibold font-accent hover:bg-dusty-coral hover:text-coconut transition active:scale-[0.98]">
               <span>Enviar mensaje directo</span>
               <span aria-hidden="true">→</span>
             </button>
@@ -397,19 +366,12 @@
 
   </main>
 
-  <!-- FOOTER MINIMALISTA EN COCONUT SHELL -->
+  <!-- FOOTER -->
   <footer class="bg-coconut text-pink-sand mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
       <div class="space-y-3">
-        <!-- Logo exacto invertido a tono claro para contraste sobre fondo marrón -->
-        <img
-          src="marronn-Photoroom.png"
-          alt="kairo"
-          class="h-12 w-auto object-contain brightness-0 invert opacity-90"
-        />
-        <p class="font-serif italic text-base text-soft-daisy">
-          Donde encontrarás tu detalle deseado
-        </p>
+        <img src="marronn-Photoroom.png" alt="kairo" class="h-12 w-auto object-contain brightness-0 invert opacity-90" />
+        <p class="font-serif italic text-base text-soft-daisy">Donde encontrarás tu detalle deseado</p>
         <p class="text-sm text-pink-sand/80 max-w-xs leading-relaxed">
           Accesorios modernos, femeninos y atemporales para acompañarte todos los días. Valencia, Venezuela.
         </p>
@@ -437,138 +399,55 @@
         <p class="text-pink-sand/85">
           Instagram: <a href="https://instagram.com/kairo_vall" target="_blank" rel="noopener" class="underline decoration-dusty-coral underline-offset-4 hover:text-soft-daisy transition font-medium">@kairo_vall</a>
         </p>
-        <p class="text-pink-sand/70 text-xs pt-2">
-          © 2026 KaiRo. Todos los derechos reservados.
-        </p>
+        <p class="text-pink-sand/70 text-xs pt-2">© 2026 KaiRo. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <!-- OVERLAY Y SIDEBAR DEL CARRITO -->
+  <!-- CARRITO -->
   <div id="cartOverlay" class="fixed inset-0 bg-coconut/40 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
-
-  <aside
-    id="cartSidebar"
-    class="fixed top-0 right-0 h-full w-full max-w-md bg-warm-bg z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col border-l border-pink-sand"
-    aria-label="Carrito de compras"
-  >
-    <!-- Header del carrito -->
+  <aside id="cartSidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-warm-bg z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col border-l border-pink-sand" aria-label="Carrito de compras">
     <div class="p-6 border-b border-pink-sand flex items-center justify-between">
       <div>
         <h2 class="font-serif italic text-2xl font-semibold text-coconut">Tu Carrito</h2>
         <p class="text-xs text-coconut/65 mt-0.5">Revisa tus piezas antes de pedir por WhatsApp</p>
       </div>
-      <button
-        id="closeCartBtn"
-        type="button"
-        class="w-9 h-9 rounded-full bg-pink-sand/50 text-coconut flex items-center justify-center hover:bg-dusty-coral transition"
-        aria-label="Cerrar carrito"
-      >
-        ✕
-      </button>
+      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full bg-pink-sand/50 text-coconut flex items-center justify-center hover:bg-dusty-coral transition" aria-label="Cerrar carrito">✕</button>
     </div>
-
-    <!-- Lista de productos en el carrito -->
     <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-    <!-- Resumen y Checkout a WhatsApp -->
     <div class="p-6 border-t border-pink-sand bg-pink-sand/30 space-y-4">
       <div class="flex items-center justify-between text-coconut">
         <span class="text-sm font-medium">Total estimado</span>
         <span id="cartTotal" class="font-serif text-2xl font-bold">$0.00</span>
       </div>
-      <button
-        id="whatsappCheckoutBtn"
-        type="button"
-        class="w-full py-3.5 px-6 rounded-full bg-coconut text-warm-bg font-semibold text-sm font-accent flex items-center justify-center gap-2 hover:bg-dusty-coral hover:text-coconut transition active:scale-[0.98]"
-      >
+      <button id="whatsappCheckoutBtn" type="button" class="w-full py-3.5 px-6 rounded-full bg-coconut text-warm-bg font-semibold text-sm font-accent flex items-center justify-center gap-2 hover:bg-dusty-coral hover:text-coconut transition active:scale-[0.98]">
         <span>Finalizar pedido por WhatsApp</span>
         <span aria-hidden="true">→</span>
       </button>
-      <p class="text-[11px] text-center text-coconut/60">
-        Se abrirá WhatsApp al 0422-7555570 con el detalle exacto de tu pedido.
-      </p>
+      <p class="text-[11px] text-center text-coconut/60">Se abrirá WhatsApp al 0422-7555570 con el detalle exacto de tu pedido.</p>
     </div>
   </aside>
 
-  <!-- TOAST DE NOTIFICACIÓN -->
-  <div
-    id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-coconut text-warm-bg text-sm font-medium shadow-lg pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
-  >
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-coconut text-warm-bg text-sm font-medium shadow-lg pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
     Producto agregado al carrito
   </div>
 
-  <!-- LÓGICA JAVASCRIPT -->
   <script>
-    // Número oficial de WhatsApp KaiRo (Venezuela +58)
     const WHATSAPP_NUMBER = '584227555570';
 
-    // =========================================================================
-    // 1. DATOS DE LOS 8 EARCUFFS ($3.00 c/u - Carrusel en una sola tarjeta)
-    // =========================================================================
+    // 1. 8 EARCUFFS ($3.00 c/u) - Carrusel uno por uno
     const EARCUFF_VARIANTS = [
-      {
-        id: 'earcuff-plateado-acanalado-2',
-        name: 'Earcuff Plateado Acanalado',
-        price: 3.00,
-        image: '11_2.jpg',
-        finish: 'Plata brillante'
-      },
-      {
-        id: 'earcuff-plateado-texturizado-2',
-        name: 'Earcuff Plateado Texturizado',
-        price: 3.00,
-        image: "1'_2.jpg",
-        finish: 'Efecto martillado'
-      },
-      {
-        id: 'earcuff-dorado-acanalado-2',
-        name: 'Earcuff Dorado Acanalado',
-        price: 3.00,
-        image: 'earcuff 1 sf 8_2.jpg',
-        finish: 'Baño dorado'
-      },
-      {
-        id: 'earcuff-plateado-liso-2',
-        name: 'Earcuff Plateado Liso',
-        price: 3.00,
-        image: 'earcuff 1 sf 6.jpg',
-        finish: 'Minimalista pulido'
-      },
-      {
-        id: 'earcuff-plateado-trenzado',
-        name: 'Earcuff Plateado Trenzado',
-        price: 3.00,
-        image: 'earcuff 1 5.jpg',
-        finish: 'Diseño torsal'
-      },
-      {
-        id: 'earcuff-dorado-liso',
-        name: 'Earcuff Dorado Liso',
-        price: 3.00,
-        image: 'earcuff 1 sf 3.jpg',
-        finish: 'Dorado espejo'
-      },
-      {
-        id: 'earcuff-plateado-puntillado',
-        name: 'Earcuff Plateado Puntillado',
-        price: 3.00,
-        image: 'earcuff 1 sf 2.jpg',
-        finish: 'Textura micro-relieve'
-      },
-      {
-        id: 'earcuff-dorado-puntillado',
-        name: 'Earcuff Dorado Puntillado',
-        price: 3.00,
-        image: 'earcuff 1 sf.jpg',
-        finish: 'Dorado micro-relieve'
-      }
+      { id: 'earcuff-plateado-acanalado-3', name: 'Earcuff Plateado Acanalado', price: 3.00, image: '11_3.jpg', finish: 'Plata brillante' },
+      { id: 'earcuff-plateado-texturizado-3', name: 'Earcuff Plateado Texturizado', price: 3.00, image: "1'_3.jpg", finish: 'Efecto martillado' },
+      { id: 'earcuff-dorado-acanalado-3', name: 'Earcuff Dorado Acanalado', price: 3.00, image: 'earcuff 1 sf 8_3.jpg', finish: 'Baño dorado' },
+      { id: 'earcuff-plateado-liso-3', name: 'Earcuff Plateado Liso', price: 3.00, image: 'earcuff 1 sf 6_2.jpg', finish: 'Minimalista pulido' },
+      { id: 'earcuff-plateado-trenzado-3', name: 'Earcuff Plateado Trenzado', price: 3.00, image: 'earcuff 1 5_2.jpg', finish: 'Diseño torsal' },
+      { id: 'earcuff-dorado-liso-3', name: 'Earcuff Dorado Liso', price: 3.00, image: 'earcuff 1 sf 3_2.jpg', finish: 'Dorado espejo' },
+      { id: 'earcuff-plateado-puntillado-3', name: 'Earcuff Plateado Puntillado', price: 3.00, image: 'earcuff 1 sf 2_2.jpg', finish: 'Textura micro-relieve' },
+      { id: 'earcuff-dorado-puntillado-3', name: 'Earcuff Dorado Puntillado', price: 3.00, image: 'earcuff 1 sf_2.jpg', finish: 'Dorado micro-relieve' }
     ];
 
-    // =========================================================================
-    // 2. CATÁLOGO DE LAS 8 CATEGORÍAS EXACTAS
-    // =========================================================================
+    // 2. 8 CATEGORÍAS
     const CATEGORIES = [
       { id: 'zarcillos', title: 'Zarcillos', subtitle: 'Earcuffs exclusivos sin perforación a $3.00 c/u' },
       { id: 'llaveros', title: 'Llaveros', subtitle: 'Detalles aesthetic para tus llaves o cartera' },
@@ -581,173 +460,68 @@
     ];
 
     const PRODUCTS = [
-      // PULSERAS (Incluye la foto real pulseras.jpg)
-      {
-        id: 'pulsera-set-resina',
-        category: 'pulseras',
-        name: 'Set de Brazaletes de Resina',
-        description: 'Marrón, Crema y Ámbar (3 piezas)',
-        price: 12.00,
-        image: 'pulseras.jpg',
-        badge: 'Destacado'
-      },
-      {
-        id: 'pulsera-dorada-minimal',
-        category: 'pulseras',
-        name: 'Brazalete Abierto Dorado',
-        description: 'Acabado espejo delicado',
-        price: 6.00,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Brazalete+Dorado'
-      },
+      // PULSERAS
+      { id: 'pulsera-set-resina', category: 'pulseras', name: 'Set de Brazaletes de Resina', description: 'Marrón, Crema y Ámbar (3 piezas)', price: 12.00, image: 'pulseras.jpg', badge: 'Destacado' },
+      { id: 'pulsera-dorada-minimal', category: 'pulseras', name: 'Brazalete Abierto Dorado', description: 'Acabado espejo delicado', price: 6.00, image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Brazalete+Dorado' },
       // LLAVEROS
-      {
-        id: 'llavero-corazon-puff',
-        category: 'llaveros',
-        name: 'Llavero Corazón Puff',
-        description: 'Ideal para carteras y bolsos',
-        price: 5.00,
-        image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Llavero+KaiRo'
-      },
-      {
-        id: 'llavero-lazo-saten',
-        category: 'llaveros',
-        name: 'Llavero Lazo Satén',
-        description: 'Toque romántico en tono arena',
-        price: 4.50,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Llavero+Lazo'
-      },
-      // CARTERAS
-      {
-        id: 'cartera-baguette-cream',
-        category: 'carteras',
-        name: 'Cartera Baguette Crema',
-        description: 'Diseño estructurado con cierre metálico',
-        price: 22.00,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Cartera+Baguette'
-      },
-      {
-        id: 'cartera-shoulder-mocha',
-        category: 'carteras',
-        name: 'Shoulder Bag Mocha',
-        description: 'Tono Coconut Shell versátil',
-        price: 25.00,
-        image: 'https://placehold.co/480x480/DAA095/3B2414?text=Shoulder+Bag'
-      },
+      { id: 'llavero-corazon-puff', category: 'llaveros', name: 'Llavero Corazón Puff', description: 'Ideal para carteras y bolsos', price: 5.00, image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Llavero+KaiRo' },
+      { id: 'llavero-lazo-saten', category: 'llaveros', name: 'Llavero Lazo Satén', description: 'Toque romántico en tono arena', price: 4.50, image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Llavero+Lazo' },
+      // CARTERAS (6 modelos exactos)
+      { id: 'cartera-verde-oliva', category: 'carteras', name: 'Cartera Verde Oliva', description: 'Efecto gamuza con dije de raqueta y cordón trenzado', price: 25.00, image: 'cartera 10.jpg', badge: 'Nuevo' },
+      { id: 'cartera-totebag-marron', category: 'carteras', name: 'Tote Bag Marrón Acolchado', description: 'Diseño puffer espacioso y ligero', price: 20.00, image: 'cartera 9.jpg', badge: 'Nuevo' },
+      { id: 'cartera-blanca-puntos', category: 'carteras', name: 'Cartera Blanca de Puntos', description: 'Estilo baguette con hebilla plateada y lunares negros', price: 20.00, image: 'cartera 11.jpg', badge: 'Nuevo' },
+      { id: 'cartera-beige-charol', category: 'carteras', name: 'Cartera Beige Charol', description: 'Acabado brillante con detalle de correa y hebilla', price: 20.00, image: 'çartera 5.jpg' },
+      { id: 'cartera-negra-puntos-blancos', category: 'carteras', name: 'Cartera Negra Puntos Blancos', description: 'Estilo baguette con hebilla plateada y lunares blancos', price: 20.00, image: 'cartera 3.jpg' },
+      { id: 'cartera-marron-gamuza', category: 'carteras', name: 'Cartera Marrón de Gamuza', description: 'Bolso shoulder suave y amplio en tono cacao oscuro', price: 26.00, image: 'cartera 4.jpg', badge: 'Destacado' },
       // COLLARES
-      {
-        id: 'collar-perlas-barrocas',
-        category: 'collares',
-        name: 'Collar Perlas Barrocas',
-        description: 'Cierre en T dorado',
-        price: 10.00,
-        image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Collar+Perlas'
-      },
-      {
-        id: 'collar-cadena-serpiente',
-        category: 'collares',
-        name: 'Cadena Serpiente Plana',
-        description: 'Perfecta para layering diario',
-        price: 8.00,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Cadena+Serpiente'
-      },
+      { id: 'collar-perlas-barrocas', category: 'collares', name: 'Collar Perlas Barrocas', description: 'Cierre en T dorado', price: 10.00, image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Collar+Perlas' },
+      { id: 'collar-cadena-serpiente', category: 'collares', name: 'Cadena Serpiente Plana', description: 'Perfecta para layering diario', price: 8.00, image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Cadena+Serpiente' },
       // MONEDEROS (4 modelos exactos)
-      {
-        id: 'monedero-marron-pompon',
-        category: 'monederos',
-        name: 'Monedero Marrón con Pompón',
-        description: 'Estampado de lunares blancos y pompón rosa',
-        price: 12.00,
-        image: 'menedero 1.jpg',
-        badge: 'Nuevo'
-      },
-      {
-        id: 'monedero-blanco-lunares-sobre',
-        category: 'monederos',
-        name: 'Monedero Blanco Lunares (Sin Tira)',
-        description: 'Diseño tipo sobre con broche y acabado brillante',
-        price: 12.00,
-        image: 'monedero 2.jpg',
-        badge: 'Nuevo'
-      },
-      {
-        id: 'monedero-negro-lunares',
-        category: 'monederos',
-        name: 'Monedero Negro Lunares',
-        description: 'Tarjetero con cierre y correa de muñeca',
-        price: 10.00,
-        image: 'monedero 3.jpg'
-      },
-      {
-        id: 'monedero-blanco-lunares-tira',
-        category: 'monederos',
-        name: 'Monedero Blanco Lunares (Con Tira)',
-        description: 'Tarjetero con cierre y correa de muñeca',
-        price: 10.00,
-        image: 'monedero 4.jpg'
-      },
+      { id: 'monedero-marron-pompon', category: 'monederos', name: 'Monedero Marrón con Pompón', description: 'Estampado de lunares blancos y pompón rosa', price: 12.00, image: 'menedero 1.jpg', badge: 'Nuevo' },
+      { id: 'monedero-blanco-lunares-sobre', category: 'monederos', name: 'Monedero Blanco Lunares (Sin Tira)', description: 'Diseño tipo sobre con broche y acabado brillante', price: 12.00, image: 'monedero 2.jpg', badge: 'Nuevo' },
+      { id: 'monedero-negro-lunares', category: 'monederos', name: 'Monedero Negro Lunares', description: 'Tarjetero con cierre y correa de muñeca', price: 10.00, image: 'monedero 3.jpg' },
+      { id: 'monedero-blanco-lunares-tira', category: 'monederos', name: 'Monedero Blanco Lunares (Con Tira)', description: 'Tarjetero con cierre y correa de muñeca', price: 10.00, image: 'monedero 4.jpg' },
       // PINZAS
-      {
-        id: 'pinza-nacar-crema',
-        category: 'pinzas',
-        name: 'Pinza Flor Nácar',
-        description: 'Sujeción firme y estilo suave',
-        price: 4.00,
-        image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Pinza+Nacar'
-      },
-      {
-        id: 'pinza-carey-cacao',
-        category: 'pinzas',
-        name: 'Pinza Carey Cacao',
-        description: 'Acabado brillante clásico',
-        price: 4.50,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Pinza+Carey'
-      },
+      { id: 'pinza-nacar-crema', category: 'pinzas', name: 'Pinza Flor Nácar', description: 'Sujeción firme y estilo suave', price: 4.00, image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Pinza+Nacar' },
+      { id: 'pinza-carey-cacao', category: 'pinzas', name: 'Pinza Carey Cacao', description: 'Acabado brillante clásico', price: 4.50, image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Pinza+Carey' },
       // ANILLOS
-      {
-        id: 'anillo-dome-dorado',
-        category: 'anillos',
-        name: 'Anillo Dome Dorado',
-        description: 'Volumen elegante y ajustable',
-        price: 5.00,
-        image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Anillo+Dome'
-      },
-      {
-        id: 'anillo-onda-plateado',
-        category: 'anillos',
-        name: 'Anillo Onda Plateado',
-        description: 'Líneas orgánicas minimalistas',
-        price: 4.50,
-        image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Anillo+Onda'
-      }
+      { id: 'anillo-dome-dorado', category: 'anillos', name: 'Anillo Dome Dorado', description: 'Volumen elegante y ajustable', price: 5.00, image: 'https://placehold.co/480x480/F4E1A7/3B2414?text=Anillo+Dome' },
+      { id: 'anillo-onda-plateado', category: 'anillos', name: 'Anillo Onda Plateado', description: 'Líneas orgánicas minimalistas', price: 4.50, image: 'https://placehold.co/480x480/E7CCC5/3B2414?text=Anillo+Onda' }
     ];
 
-    // =========================================================================
-    // 3. ESTADO DEL CARRUSEL DE EARCUFFS Y CARRITO
-    // =========================================================================
+    // 3. ESTADO
     let currentEarcuffIndex = 0;
     let earcuffAutoTimer = null;
     let activeCategory = 'all';
     let searchQuery = '';
     let cart = JSON.parse(localStorage.getItem('kairo_cart') || '[]');
 
-    // =========================================================================
-    // 4. COMPONENTE: TARJETA ÚNICA DE EARCUFFS ($3.00) CON CARRUSEL
-    // =========================================================================
+    // 4. TARJETA ÚNICA DE EARCUFFS CON DESLIZAMIENTO UNO POR UNO
     function createEarcuffCardHTML(contextId) {
       const item = EARCUFF_VARIANTS[currentEarcuffIndex];
+      const slidesHTML = EARCUFF_VARIANTS.map(v => `
+        <div class="earcuff-slide">
+          <img
+            src="${v.image}"
+            onerror="this.src='https://placehold.co/600x450/FCF9F7/3B2414?text=${encodeURIComponent(v.name)}'"
+            alt="${v.name}"
+            class="w-full h-full object-contain select-none pointer-events-none"
+          />
+        </div>
+      `).join('');
+
       const dots = EARCUFF_VARIANTS.map((_, idx) => `
         <button
           type="button"
           onclick="setEarcuffSlide(${idx})"
-          class="earcuff-dot h-2 rounded-full transition-all duration-300 ${idx === currentEarcuffIndex ? 'w-6 bg-coconut' : 'w-2 bg-coconut/30 hover:bg-coconut/60'}"
+          class="h-2 rounded-full transition-all duration-300 ${idx === currentEarcuffIndex ? 'w-6 bg-coconut' : 'w-2 bg-coconut/30 hover:bg-coconut/60'}"
           aria-label="Ver modelo ${idx + 1}"
         ></button>
       `).join('');
 
       return `
         <article class="earcuff-card bg-pink-sand/45 rounded-[2rem] p-5 sm:p-6 flex flex-col justify-between border border-pink-sand/80 editorial-shadow" data-context="${contextId}">
-          <!-- Carrusel de imagen -->
-          <div class="relative bg-white rounded-3xl aspect-[4/3] overflow-hidden flex items-center justify-center p-6 group">
+          <div class="earcuff-viewport relative bg-white rounded-3xl aspect-[4/3] overflow-hidden touch-pan-y">
             <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-soft-daisy text-coconut text-xs font-bold z-10">
               ${EARCUFF_VARIANTS.length} modelos • $3.00 c/u
             </span>
@@ -755,38 +529,18 @@
               ${currentEarcuffIndex + 1} / ${EARCUFF_VARIANTS.length}
             </span>
 
-            <img
-              src="${item.image}"
-              onerror="this.src='https://placehold.co/600x450/FCF9F7/3B2414?text=${encodeURIComponent(item.name)}'"
-              alt="${item.name}"
-              class="earcuff-img slide-fade w-full h-full object-contain group-hover:scale-105 transition duration-500"
-            />
+            <div class="earcuff-track" style="transform: translate3d(-${currentEarcuffIndex * 100}%, 0, 0);">
+              ${slidesHTML}
+            </div>
 
-            <!-- Flechas manuales < y > -->
-            <button
-              type="button"
-              onclick="prevEarcuffSlide()"
-              class="w-9 h-9 rounded-full bg-warm-bg/90 border border-pink-sand text-coconut shadow-sm flex items-center justify-center hover:bg-soft-daisy transition absolute left-3 top-1/2 -translate-y-1/2 z-10"
-              aria-label="Anterior earcuff"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              onclick="nextEarcuffSlide()"
-              class="w-9 h-9 rounded-full bg-warm-bg/90 border border-pink-sand text-coconut shadow-sm flex items-center justify-center hover:bg-soft-daisy transition absolute right-3 top-1/2 -translate-y-1/2 z-10"
-              aria-label="Siguiente earcuff"
-            >
-              ›
-            </button>
+            <button type="button" onclick="prevEarcuffSlide()" class="w-9 h-9 rounded-full bg-warm-bg/90 border border-pink-sand text-coconut shadow-sm flex items-center justify-center hover:bg-soft-daisy transition absolute left-3 top-1/2 -translate-y-1/2 z-10" aria-label="Anterior earcuff">‹</button>
+            <button type="button" onclick="nextEarcuffSlide()" class="w-9 h-9 rounded-full bg-warm-bg/90 border border-pink-sand text-coconut shadow-sm flex items-center justify-center hover:bg-soft-daisy transition absolute right-3 top-1/2 -translate-y-1/2 z-10" aria-label="Siguiente earcuff">›</button>
 
-            <!-- Indicadores -->
-            <div class="earcuff-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-white/80 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+            <div class="earcuff-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-white/85 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
               ${dots}
             </div>
           </div>
 
-          <!-- Info dinámica del modelo visible -->
           <div class="pt-5 flex items-end justify-between gap-4">
             <div>
               <p class="text-xs uppercase tracking-wider font-semibold text-coconut/60 mb-1 font-accent">Zarcillos • Sin perforación</p>
@@ -794,11 +548,7 @@
               <p class="earcuff-finish text-sm text-coconut/75 mt-1">${item.finish}</p>
               <p class="text-lg font-bold text-coconut mt-2">$3.00</p>
             </div>
-            <button
-              type="button"
-              onclick="addCurrentEarcuffToCart()"
-              class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-coconut text-warm-bg text-sm font-semibold font-accent hover:bg-dusty-coral hover:text-coconut transition active:scale-95"
-            >
+            <button type="button" onclick="addCurrentEarcuffToCart()" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-coconut text-warm-bg text-sm font-semibold font-accent hover:bg-dusty-coral hover:text-coconut transition active:scale-95">
               <span>+</span> Agregar
             </button>
           </div>
@@ -809,25 +559,13 @@
     function syncAllEarcuffCards() {
       const item = EARCUFF_VARIANTS[currentEarcuffIndex];
       document.querySelectorAll('.earcuff-card').forEach(card => {
-        const img = card.querySelector('.earcuff-img');
+        const track = card.querySelector('.earcuff-track');
         const nameEl = card.querySelector('.earcuff-name');
         const finishEl = card.querySelector('.earcuff-finish');
         const counterEl = card.querySelector('.earcuff-counter');
         const dotsWrap = card.querySelector('.earcuff-dots');
 
-        if (img) {
-          img.style.opacity = '0.25';
-          img.style.transform = 'scale(0.96)';
-          setTimeout(() => {
-            img.src = item.image;
-            img.alt = item.name;
-            img.onerror = () => {
-              img.src = `https://placehold.co/600x450/FCF9F7/3B2414?text=${encodeURIComponent(item.name)}`;
-            };
-            img.style.opacity = '1';
-            img.style.transform = 'scale(1)';
-          }, 120);
-        }
+        if (track) track.style.transform = `translate3d(-${currentEarcuffIndex * 100}%, 0, 0)`;
         if (nameEl) nameEl.textContent = item.name;
         if (finishEl) finishEl.textContent = item.finish;
         if (counterEl) counterEl.textContent = `${currentEarcuffIndex + 1} / ${EARCUFF_VARIANTS.length}`;
@@ -841,6 +579,25 @@
             ></button>
           `).join('');
         }
+      });
+    }
+
+    function bindEarcuffSwipe() {
+      document.querySelectorAll('.earcuff-viewport').forEach(viewport => {
+        if (viewport.dataset.swipeBound) return;
+        viewport.dataset.swipeBound = 'true';
+        let startX = 0;
+
+        viewport.addEventListener('touchstart', e => {
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', e => {
+          const diff = e.changedTouches[0].clientX - startX;
+          if (Math.abs(diff) > 40) {
+            diff < 0 ? nextEarcuffSlide() : prevEarcuffSlide();
+          }
+        }, { passive: true });
       });
     }
 
@@ -867,29 +624,20 @@
       earcuffAutoTimer = setInterval(() => {
         currentEarcuffIndex = (currentEarcuffIndex + 1) % EARCUFF_VARIANTS.length;
         syncAllEarcuffCards();
-      }, 3800);
+      }, 3200);
     }
 
     function addCurrentEarcuffToCart() {
       const item = EARCUFF_VARIANTS[currentEarcuffIndex];
-      addToCart({
-        id: item.id,
-        name: item.name,
-        price: item.price,
-        category: 'Zarcillos',
-        image: item.image
-      });
+      addToCart({ id: item.id, name: item.name, price: item.price, category: 'Zarcillos', image: item.image });
     }
 
-    // =========================================================================
-    // 5. RENDERIZADO DEL CATÁLOGO POR LAS 8 SECCIONES
-    // =========================================================================
+    // 5. RENDERIZADO DEL CATÁLOGO
     function renderCatalog() {
       const container = document.getElementById('catalogSections');
       const heroContainer = document.getElementById('earcuffHeroContainer');
       const q = searchQuery.trim().toLowerCase();
 
-      // Renderizar tarjeta de favoritos Earcuffs
       heroContainer.innerHTML = createEarcuffCardHTML('hero');
 
       let visibleSectionsCount = 0;
@@ -897,7 +645,6 @@
       const html = CATEGORIES.map(cat => {
         if (activeCategory !== 'all' && activeCategory !== cat.id) return '';
 
-        // Sección especial: Zarcillos con el único post carrusel de Earcuffs
         if (cat.id === 'zarcillos') {
           const matchesEarcuff = !q || EARCUFF_VARIANTS.some(v =>
             v.name.toLowerCase().includes(q) || v.finish.toLowerCase().includes(q) || 'earcuff zarcillos'.includes(q)
@@ -909,9 +656,7 @@
             <div id="cat-zarcillos" class="scroll-mt-36 space-y-6">
               <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
-                  <h3 class="font-serif italic text-3xl font-semibold text-coconut">
-                    ${cat.title}
-                  </h3>
+                  <h3 class="font-serif italic text-3xl font-semibold text-coconut">${cat.title}</h3>
                   <p class="text-sm text-coconut/70 mt-0.5">${cat.subtitle}</p>
                 </div>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-soft-daisy text-coconut w-fit">
@@ -919,15 +664,12 @@
                 </span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-6">
-                  ${createEarcuffCardHTML('section-zarcillos')}
-                </div>
+                <div class="lg:col-span-6">${createEarcuffCardHTML('section-zarcillos')}</div>
               </div>
             </div>
           `;
         }
 
-        // Resto de categorías
         const items = PRODUCTS.filter(p =>
           p.category === cat.id &&
           (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q))
@@ -958,26 +700,18 @@
                 onclick='addToCart(${JSON.stringify({ id: p.id, name: p.name, price: p.price, category: cat.title, image: p.image }).replace(/'/g, "&apos;")})'
                 class="w-9 h-9 rounded-full bg-coconut text-warm-bg flex items-center justify-center text-lg leading-none hover:bg-dusty-coral hover:text-coconut transition active:scale-90"
                 aria-label="Agregar ${p.name} al carrito"
-              >
-                +
-              </button>
+              >+</button>
             </div>
           </article>
         `).join('');
 
         return `
           <div id="cat-${cat.id}" class="scroll-mt-36 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <h3 class="font-serif italic text-3xl font-semibold text-coconut">
-                  ${cat.title}
-                </h3>
-                <p class="text-sm text-coconut/70 mt-0.5">${cat.subtitle}</p>
-              </div>
+            <div>
+              <h3 class="font-serif italic text-3xl font-semibold text-coconut">${cat.title}</h3>
+              <p class="text-sm text-coconut/70 mt-0.5">${cat.subtitle}</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              ${cardsHTML}
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${cardsHTML}</div>
           </div>
         `;
       }).join('');
@@ -993,11 +727,11 @@
 
       document.getElementById('resultsCounter').textContent =
         visibleSectionsCount === 8 ? 'Mostrando las 8 categorías' : `Mostrando ${visibleSectionsCount} categoría(s)`;
+
+      bindEarcuffSwipe();
     }
 
-    // =========================================================================
     // 6. FILTROS Y BÚSQUEDA
-    // =========================================================================
     document.querySelectorAll('.cat-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.filter;
@@ -1030,9 +764,7 @@
       document.querySelector('.cat-pill[data-filter="all"]').click();
     }
 
-    // =========================================================================
-    // 7. CARRITO LATERAL Y CHECKOUT A WHATSAPP
-    // =========================================================================
+    // 7. CARRITO Y WHATSAPP
     function saveCart() {
       localStorage.setItem('kairo_cart', JSON.stringify(cart));
       updateCartUI();
@@ -1040,11 +772,8 @@
 
     function addToCart(product) {
       const existing = cart.find(item => item.id === product.id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...product, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else cart.push({ ...product, qty: 1 });
       saveCart();
       showToast(`Agregado: ${product.name}`);
     }
@@ -1053,9 +782,7 @@
       const item = cart.find(i => i.id === id);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
       saveCart();
     }
 
@@ -1079,7 +806,7 @@
         itemsEl.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12 text-coconut/65 space-y-3">
             <p class="font-serif italic text-xl text-coconut">Tu carrito está vacío</p>
-            <p class="text-xs max-w-xs">Explora nuestros Earcuffs de $3.00, Monederos y el Set de Brazaletes de Resina.</p>
+            <p class="text-xs max-w-xs">Explora nuestros Earcuffs de $3.00, Carteras, Monederos y el Set de Brazaletes de Resina.</p>
           </div>
         `;
         return;
@@ -1087,12 +814,7 @@
 
       itemsEl.innerHTML = cart.map(item => `
         <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-pink-sand/70">
-          <img
-            src="${item.image}"
-            onerror="this.src='https://placehold.co/100x100/E7CCC5/3B2414?text=KaiRo'"
-            alt="${item.name}"
-            class="w-16 h-16 rounded-xl object-contain bg-pink-sand/25 p-1 shrink-0"
-          />
+          <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/E7CCC5/3B2414?text=KaiRo'" alt="${item.name}" class="w-16 h-16 rounded-xl object-contain bg-pink-sand/25 p-1 shrink-0" />
           <div class="flex-1 min-w-0">
             <p class="text-[11px] uppercase tracking-wider text-dusty-coral font-semibold">${item.category}</p>
             <h4 class="text-sm font-bold text-coconut truncate">${item.name}</h4>
@@ -1110,7 +832,6 @@
       `).join('');
     }
 
-    // Abrir / cerrar carrito
     const cartSidebar = document.getElementById('cartSidebar');
     const cartOverlay = document.getElementById('cartOverlay');
 
@@ -1132,7 +853,6 @@
     document.getElementById('closeCartBtn').addEventListener('click', closeCart);
     cartOverlay.addEventListener('click', closeCart);
 
-    // Checkout a WhatsApp
     document.getElementById('whatsappCheckoutBtn').addEventListener('click', () => {
       if (cart.length === 0) {
         showToast('Agrega al menos un producto primero');
@@ -1141,37 +861,29 @@
       const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
       const lines = cart.map(i => `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})`).join('\n');
       const message = `Hola KaiRo (@kairo_vall), quisiera hacer el siguiente pedido:\n\n${lines}\n\nTotal estimado: $${total.toFixed(2)}\n\n¿Me confirman disponibilidad y métodos de pago?`;
-      const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappURL, '_blank', 'noopener');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     });
 
-    // Formulario de Mensaje Directo en la sección Contáctanos
-    document.getElementById('directMessageForm').addEventListener('submit', (e) => {
+    document.getElementById('directMessageForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('dmName').value.trim();
       const topic = document.getElementById('dmTopic').value.trim();
       const msg = document.getElementById('dmMessage').value.trim();
-
       const text = `Hola KaiRo (@kairo_vall), soy ${name}.${topic ? `\nAsunto: ${topic}` : ''}\n\nMensaje:\n${msg}`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       showToast('Abriendo chat directo en WhatsApp...');
       e.target.reset();
     });
 
-    // Toast visual
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-4');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2400);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2400);
     }
 
-    // Inicialización al cargar la página
     window.addEventListener('DOMContentLoaded', () => {
       renderCatalog();
       updateCartUI();
